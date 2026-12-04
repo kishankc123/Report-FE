@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype proposal – unified country knowledge framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand */
+    --navy: #002244;
+    --blue: #009FDA;
+    --blue-dark: #0071BC;
+    --blue-light: #E6F5FB;
+    /* Sequential */
+    --seq-2: #B3DEF2;
+    /* Neutrals */
+    --n-900: #1A1A1A;
+    --n-700: #4D4D4D;
+    --n-500: #808080;
+    --n-300: #C8CDD2;
+    --n-200: #E4E7EA;
+    --n-100: #F2F4F6;
+    --white: #FFFFFF;
+
+    /* Type scale (only these sizes) */
+    --fs-display: 40px;
+    --fs-h1: 28px;
+    --fs-h2: 20px;
+    --fs-body: 16px;
+    --fs-caption: 12px;
+    --fs-kpi: 36px;
+
+    /* Spacing (8px base) */
+    --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px; --s-8: 64px;
+    --radius: 4px;
+    --controls-h: 64px;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Open Sans", Arial, Helvetica, sans-serif;
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--n-900);
+    background: var(--white);
+  }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.25; color: var(--navy); }
+  h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.35; color: var(--navy); }
+  h3 { font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--navy); }
+  .muted { color: var(--n-700); }
+  .caption { font-size: var(--fs-caption); color: var(--n-700); }
+
+  .skip-link {
+    position: absolute; left: var(--s-2); top: -100px;
+    background: var(--navy); color: var(--white); padding: var(--s-1) var(--s-2);
+    border-radius: var(--radius); z-index: 10;
+  }
+  .skip-link:focus { top: var(--s-2); }
+
+  :focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 2px; }
+
+  /* ---------- Slides (stacked by default = mobile) ---------- */
+  .slide {
+    padding: var(--s-6) var(--s-3);
+    border-bottom: 1px solid var(--n-200);
+  }
+  .slide-inner { max-width: 1120px; margin: 0 auto; }
+  .slide h1 { margin-bottom: var(--s-4); }
+  .slide-num { display: block; font-size: var(--fs-caption); color: var(--n-700); margin-bottom: var(--s-1); }
+
+  .dark { background: var(--navy); color: var(--white); border-bottom-color: var(--navy); }
+  .dark h1, .dark h2, .dark h3 { color: var(--white); }
+  .dark .muted, .dark .caption, .dark .slide-num { color: var(--seq-2); }
+
+  .cols { display: grid; gap: var(--s-4); }
+  .stack > * + * { margin-top: var(--s-3); }
+  .stack-sm > * + * { margin-top: var(--s-1); }
+
+  .panel { background: var(--blue-light); padding: var(--s-3); border-radius: var(--radius); }
+  .panel-dark { background: var(--navy); color: var(--white); padding: var(--s-3); border-radius: var(--radius); }
+  .panel-dark h2, .panel-dark h3 { color: var(--white); }
+  .panel-dark .muted { color: var(--seq-2); }
+
+  .list { padding-left: var(--s-3); }
+  .list li + li { margin-top: var(--s-1); }
+  .plain { list-style: none; padding: 0; }
+
+  .divider { border-top: 1px solid var(--n-200); padding-top: var(--s-3); }
+
+  .numbered { counter-reset: item; list-style: none; padding: 0; }
+  .numbered > li { counter-increment: item; position: relative; padding-left: 40px; }
+  .numbered > li + li { margin-top: var(--s-3); }
+  .numbered > li::before {
+    content: counter(item);
+    position: absolute; left: 0; top: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--navy); color: var(--white);
+    font-weight: 700; font-size: var(--fs-caption);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Cover */
+  .cover .display { font-size: var(--fs-display); font-weight: 700; line-height: 1.15; margin-bottom: var(--s-2); }
+  .cover h2 { font-weight: 400; max-width: 32ch; }
+  .cover .caption { margin-top: var(--s-6); }
+
+  /* Flow (slide 4) */
+  .flow { display: grid; gap: var(--s-2); }
+  .flow-arrow { color: var(--blue-dark); display: flex; align-items: center; justify-content: center; }
+  .flow-arrow svg { transform: rotate(90deg); }
+  .qualities { list-style: none; padding: 0; margin-top: var(--s-2); }
+  .qualities li { font-weight: 600; }
+
+  /* KPI (slide 8) */
+  .kpi { font-size: var(--fs-kpi); font-weight: 700; line-height: 1.2; color: var(--white); }
+
+  /* Timeline (slide 9) */
+  .timeline { list-style: none; padding: 0; position: relative; }
+  .timeline li { position: relative; padding-left: var(--s-6); padding-bottom: var(--s-4); }
+  .timeline li::before {
+    content: ""; position: absolute; left: 11px; top: 28px; bottom: 0; width: 2px; background: var(--n-300);
+  }
+  .timeline li:last-child::before { display: none; }
+  .timeline .marker {
+    position: absolute; left: 0; top: 2px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--white); border: 4px solid var(--blue-dark);
+  }
+  .timeline .year { font-size: var(--fs-caption); font-weight: 700; color: var(--blue-dark); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* ---------- Controls (presentation mode only) ---------- */
+  .controls { display: none; }
+
+  .btn {
+    font: inherit; font-weight: 600;
+    min-height: 44px; padding: 0 var(--s-2);
+    border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: var(--s-1);
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .btn svg { flex: none; }
+  .btn-secondary { background: var(--white); color: var(--navy); border: 1px solid var(--n-500); }
+  .btn-secondary:hover { background: var(--n-100); border-color: var(--n-700); }
+  .btn-primary { background: var(--blue-dark); color: var(--white); border: 1px solid var(--blue-dark); }
+  .btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+  .btn[aria-disabled="true"] {
+    background: var(--n-100); color: var(--n-700); border-color: var(--n-200); cursor: not-allowed;
+  }
+
+  .goto { display: flex; align-items: center; gap: var(--s-1); min-width: 0; }
+  .goto label { font-size: var(--fs-caption); color: var(--n-700); white-space: nowrap; }
+  .goto select {
+    font: inherit; min-height: 44px; min-width: 0; max-width: 420px;
+    padding: 0 var(--s-4) 0 var(--s-1);
+    border: 1px solid var(--n-500); border-radius: var(--radius);
+    background: var(--white); color: var(--n-900); cursor: pointer;
+  }
+  .goto select:hover { border-color: var(--n-700); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Tablet and up: presentation mode ---------- */
+  @media (min-width: 768px) {
+    body.present { overflow: hidden; }
+    .present main { height: calc(100vh - var(--controls-h)); height: calc(100dvh - var(--controls-h)); }
+    .present .slide {
+      height: 100%; overflow-y: auto; border-bottom: 0;
+      padding: var(--s-6) var(--s-6);
+      display: flex; flex-direction: column;
+    }
+    .present .slide-inner { width: 100%; }
+    .present .slide.cover .slide-inner { margin-top: auto; margin-bottom: auto; }
+    .present .slide-num { display: none; }
+
+    .present .controls {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+      height: var(--controls-h); padding: 0 var(--s-3);
+      border-top: 1px solid var(--n-200); background: var(--white);
+    }
+    .controls .nav { display: flex; gap: var(--s-1); flex: none; }
+
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .cols-2x2 { grid-template-columns: 1fr 1fr; }
+    .cols-5-7 { grid-template-columns: 5fr 7fr; gap: var(--s-6); }
+
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+    .timeline li { padding-left: 0; padding-top: var(--s-6); padding-bottom: 0; }
+    .timeline li::before { left: 28px; right: calc(-1 * var(--s-4)); top: 11px; bottom: auto; width: auto; height: 2px; }
+    .timeline .marker { top: 0; }
+  }
+
+  @media (min-width: 1024px) {
+    .present .slide { padding: var(--s-6) var(--s-8); }
+    .flow { grid-template-columns: 1fr 32px 1fr 32px 1fr; align-items: stretch; }
+    .flow-arrow svg { transform: none; }
+  }
+
+  /* Short landscape tablets: keep the full slide reachable by scrolling */
+  @media (min-width: 768px) and (max-height: 600px) {
+    .present .slide { padding-top: var(--s-4); padding-bottom: var(--s-4); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .present .slide.entering { animation: fade 160ms ease-out; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  }
+
+  @media print {
+    body.present { overflow: visible; }
+    .present main { height: auto; }
+    .slide[hidden] { display: block !important; }
+    .present .slide { height: auto; page-break-after: always; }
+    .controls, .skip-link { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#controls">Skip to slide controls</a>
+
+<main id="slides" aria-label="Prototype proposal slides">
+
+  <!-- 1 -->
+  <section class="slide cover dark" id="slide-1" aria-labelledby="t1">
+    <div class="slide-inner">
+      <span class="slide-num">1 of 11</span>
+      <h1 id="t1" class="display">Prototype</h1>
+      <h2>A unified, trusted country knowledge framework for faster development decisions</h2>
+      <p class="caption">Prototype proposal · Product Developer Group (PDG)</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" id="slide-2" aria-labelledby="t2">
+    <div class="slide-inner">
+      <span class="slide-num">2 of 11</span>
+      <h1 id="t2">Knowledge exists, but not where decisions are made</h1>
+      <div class="cols cols-5-7">
+        <div class="stack">
+          <h2>What already exists</h2>
+          <div class="stack">
+            <div class="panel stack-sm">
+              <h3>PDG holds</h3>
+              <p>Decades of development data, research and project experience</p>
+            </div>
+            <div class="panel stack-sm">
+              <h3>Countries hold</h3>
+              <p>National statistics, policy frameworks, workforce skills and local context</p>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <h2>Three gaps keep them apart</h2>
+          <ol class="numbered">
+            <li class="stack-sm">
+              <h3>Time and expertise</h3>
+              <p class="muted">Finding relevant context for one country's decision takes time and expertise that many developing nations lack.</p>
+            </li>
+            <li class="stack-sm">
+              <h3>No standard framework</h3>
+              <p class="muted">Global knowledge is not contextualized for specific country circumstances.</p>
+            </li>
+            <li class="stack-sm">
+              <h3>Fragmentation</h3>
+              <p class="muted">Country knowledge sits in documents, data and people, and is costly to analyze and understand.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" id="slide-3" aria-labelledby="t3">
+    <div class="slide-inner">
+      <span class="slide-num">3 of 11</span>
+      <h1 id="t3">Fragmentation delays development</h1>
+      <div class="cols cols-5-7">
+        <div class="panel-dark stack-sm">
+          <h2>The consequence</h2>
+          <p>Countries' development is delayed. Decisions wait on evidence that is slow, costly and hard to find.</p>
+        </div>
+        <div class="stack">
+          <h2>PDG priorities that depend on countries adapting faster</h2>
+          <ul class="list">
+            <li>Jobs</li>
+            <li>Prototype 2</li>
+            <li>Prototype 3</li>
+            <li>Sustainable development</li>
+            <li>Food security and agriculture</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" id="slide-4" aria-labelledby="t4">
+    <div class="slide-inner">
+      <span class="slide-num">4 of 11</span>
+      <h1 id="t4">One framework for PDG and country knowledge</h1>
+      <div class="flow">
+        <div class="stack">
+          <h2>Inputs</h2>
+          <div class="panel stack-sm">
+            <h3>PDG knowledge program</h3>
+            <p class="muted">Data, research and project experience</p>
+          </div>
+          <div class="panel stack-sm">
+            <h3>Each economy's own knowledge</h3>
+            <p class="muted">Statistics, policy, skills and local context</p>
+          </div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="panel-dark">
+          <h2>Prototype</h2>
+          <p class="muted">One framework for all PDG and country knowledge that is:</p>
+          <ul class="qualities">
+            <li>Standardized</li>
+            <li>Unified</li>
+            <li>Trusted</li>
+          </ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="stack">
+          <h2>Results</h2>
+          <ul class="list">
+            <li>Accessible knowledge</li>
+            <li>Seamless analysis</li>
+            <li>Timely decisions for development</li>
+            <li>Lower cost and effort</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" id="slide-5" aria-labelledby="t5">
+    <div class="slide-inner">
+      <span class="slide-num">5 of 11</span>
+      <h1 id="t5">Learn from every economy pursuing the same goal</h1>
+      <p class="muted" style="max-width: 70ch; margin-bottom: var(--s-4);">An economy facing a development challenge gets timely knowledge from every other economy pursuing the same goal across PDG projects, and finds synergies for collaboration.</p>
+      <div class="cols cols-3">
+        <div class="stack-sm">
+          <h2>What worked</h2>
+          <p class="muted">Approaches that delivered results in comparable economies</p>
+        </div>
+        <div class="stack-sm">
+          <h2>What it took to solve</h2>
+          <p class="muted">The effort, resources and steps behind each result</p>
+        </div>
+        <div class="stack-sm">
+          <h2>What risks to anticipate</h2>
+          <p class="muted">Problems others met, flagged before they recur</p>
+        </div>
+      </div>
+      <div class="divider" style="margin-top: var(--s-6);">
+        <h3>Who benefits</h3>
+        <p>Decision makers in developing economies, and ultimately the people who receive jobs, services and investment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" id="slide-6" aria-labelledby="t6">
+    <div class="slide-inner">
+      <span class="slide-num">6 of 11</span>
+      <h1 id="t6">Amplifies what PDG already has</h1>
+      <div class="cols cols-5-7">
+        <p>Prototype brings existing PDG knowledge and current initiatives into one unified system, instead of building something new beside them.</p>
+        <div class="cols cols-2x2">
+          <div class="stack-sm">
+            <h3>Decades of PDG data</h3>
+            <p class="muted">Information, knowledge, research and project experience</p>
+          </div>
+          <div class="stack-sm">
+            <h3>Prototype 2 and Prototype 3</h3>
+            <p class="muted">Current initiatives, amplified rather than duplicated</p>
+          </div>
+          <div class="stack-sm">
+            <h3>Internal Products</h3>
+            <p class="muted">Existing PDG platforms and technology</p>
+          </div>
+          <div class="stack-sm">
+            <h3>Developing economies</h3>
+            <p class="muted">Continuously contribute to, enrich and learn from the framework</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" id="slide-7" aria-labelledby="t7">
+    <div class="slide-inner">
+      <span class="slide-num">7 of 11</span>
+      <h1 id="t7">Feasible now, because the foundations exist</h1>
+      <div class="cols cols-3">
+        <div class="stack-sm">
+          <h2>Builds on existing investments</h2>
+          <ul class="list">
+            <li>Reuses PDG Internal Products</li>
+            <li>Rapid scaling at low cost</li>
+            <li>Puts institutional assets to work for client economies</li>
+          </ul>
+        </div>
+        <div class="stack-sm">
+          <h2>Need is evidenced</h2>
+          <ul class="list">
+            <li>Ministries have limited time and expertise to locate relevant evidence</li>
+            <li>Project delivery is slow</li>
+          </ul>
+        </div>
+        <div class="stack-sm">
+          <h2>Key stakeholders</h2>
+          <ul class="list">
+            <li>Teams responsible for related initiatives such as Prototype 2 and Prototype 3</li>
+            <li>Prototype complements both</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" id="slide-8" aria-labelledby="t8">
+    <div class="slide-inner">
+      <span class="slide-num">8 of 11</span>
+      <h1 id="t8">Faster, better country decisions</h1>
+      <div class="cols cols-5-7">
+        <div class="panel-dark stack-sm">
+          <p class="muted">Targeted result: answers in</p>
+          <p class="kpi">minutes, not weeks</p>
+          <p class="muted">Turning PDG knowledge into faster, better country decisions</p>
+        </div>
+        <div class="stack-sm">
+          <h2>So these reach people sooner</h2>
+          <ul class="list">
+            <li>Jobs</li>
+            <li>Procurement</li>
+            <li>Simpler operations</li>
+            <li>Services</li>
+            <li>Investment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" id="slide-9" aria-labelledby="t9">
+    <div class="slide-inner">
+      <span class="slide-num">9 of 11</span>
+      <h1 id="t9">Five-year path from pilot to standard</h1>
+      <ol class="timeline">
+        <li class="stack-sm">
+          <span class="marker" aria-hidden="true"></span>
+          <p class="year">Year 1</p>
+          <h2>Pilot</h2>
+          <p class="muted">Launch Prototype as a pilot framework on existing PDG assets and technology, for a few countries and priority sectors: jobs, agriculture and food security.</p>
+        </li>
+        <li class="stack-sm">
+          <span class="marker" aria-hidden="true"></span>
+          <p class="year">Year 3</p>
+          <h2>Extend</h2>
+          <p class="muted">Extend to more economies and sectors, reusing lessons across countries.</p>
+        </li>
+        <li class="stack-sm">
+          <span class="marker" aria-hidden="true"></span>
+          <p class="year">Year 5</p>
+          <h2>Standard</h2>
+          <p class="muted">Prototype is a standard source for country decisions across PDG priority sectors.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" id="slide-10" aria-labelledby="t10">
+    <div class="slide-inner">
+      <span class="slide-num">10 of 11</span>
+      <h1 id="t10">The framework gains value as it grows</h1>
+      <div class="cols cols-2x2">
+        <div class="stack-sm">
+          <h2>Every addition compounds</h2>
+          <p class="muted">Each new country and sector adds lessons to the framework.</p>
+        </div>
+        <div class="stack-sm">
+          <h2>Standardized for reuse</h2>
+          <p class="muted">Lessons are captured in a common framework that others can reuse.</p>
+        </div>
+        <div class="stack-sm">
+          <h2>Local ownership</h2>
+          <p class="muted">Each economy keeps its own approach.</p>
+        </div>
+        <div class="stack-sm">
+          <h2>Integrated, not parallel</h2>
+          <p class="muted">Consolidates existing PDG platforms into one service and complements Prototype 2 and Prototype 3, so it is not built in parallel across entities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide cover dark" id="slide-11" aria-labelledby="t11">
+    <div class="slide-inner">
+      <span class="slide-num">11 of 11</span>
+      <h1 id="t11" style="margin-bottom: var(--s-6);">From fragmented knowledge to timely decisions</h1>
+      <div class="cols cols-3">
+        <div class="stack-sm">
+          <h2>Unifies</h2>
+          <p class="muted">PDG and country knowledge in one trusted framework</p>
+        </div>
+        <div class="stack-sm">
+          <h2>Builds on</h2>
+          <p class="muted">Existing PDG assets, at low cost</p>
+        </div>
+        <div class="stack-sm">
+          <h2>Delivers</h2>
+          <p class="muted">Answers in minutes, so development reaches people sooner</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="controls" id="controls" aria-label="Slide controls" tabindex="-1">
+  <div class="goto">
+    <label for="goto">Slide</label>
+    <select id="goto"></select>
+  </div>
+  <div class="nav">
+    <button type="button" class="btn btn-secondary" id="prev">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Previous
+    </button>
+    <button type="button" class="btn btn-primary" id="next">
+      Next
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</nav>
+<p class="sr-only" aria-live="polite" id="status"></p>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var select = document.getElementById("goto");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var status = document.getElementById("status");
+  var wide = window.matchMedia("(min-width: 768px)");
+  var current = 0;
+
+  function titleOf(i) {
+    return slides[i].querySelector("h1").textContent.trim();
+  }
+
+  slides.forEach(function (s, i) {
+    var opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = (i + 1) + " of " + slides.length + ": " + titleOf(i);
+    select.appendChild(opt);
+  });
+
+  function setDisabled(btn, off) {
+    btn.setAttribute("aria-disabled", off ? "true" : "false");
+  }
+
+  function show(i, announce) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    var changed = i !== current;
+    current = i;
+    var present = wide.matches;
+    document.body.classList.toggle("present", present);
+    slides.forEach(function (s, k) {
+      s.hidden = present && k !== i;
+      s.classList.toggle("entering", present && k === i && changed);
+    });
+    if (present) slides[i].scrollTop = 0;
+    select.value = String(i);
+    setDisabled(prev, i === 0);
+    setDisabled(next, i === slides.length - 1);
+    if (history.replaceState) history.replaceState(null, "", "#slide-" + (i + 1));
+    if (announce) status.textContent = "Slide " + (i + 1) + " of " + slides.length + ": " + titleOf(i);
+  }
+
+  function go(delta) { show(current + delta, true); }
+
+  prev.addEventListener("click", function () { if (prev.getAttribute("aria-disabled") !== "true") go(-1); });
+  next.addEventListener("click", function () { if (next.getAttribute("aria-disabled") !== "true") go(1); });
+  select.addEventListener("change", function () { show(parseInt(select.value, 10), true); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!wide.matches || e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "select" || tag === "input" || tag === "textarea") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+    else if (e.key === "Home") { e.preventDefault(); show(0, true); }
+    else if (e.key === "End") { e.preventDefault(); show(slides.length - 1, true); }
+  });
+
+  function fromHash() {
+    var m = /^#slide-(\d+)$/.exec(location.hash);
+    return m ? parseInt(m[1], 10) - 1 : 0;
+  }
+
+  // Switching between presentation (tablet/desktop) and stacked (mobile) layouts
+  function onModeChange() {
+    show(current, false);
+    if (!wide.matches) {
+      var target = slides[current];
+      if (target) target.scrollIntoView();
+    }
+  }
+  if (wide.addEventListener) wide.addEventListener("change", onModeChange);
+  else wide.addListener(onModeChange);
+
+  current = fromHash();
+  show(current, false);
+  if (!wide.matches && current > 0) slides[current].scrollIntoView();
+})();
+</script>
+</body>
+</html>
