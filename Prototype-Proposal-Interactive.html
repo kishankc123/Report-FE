@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype proposal – interactive</title>
+<title>K Ready proposal – interactive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -485,6 +485,14 @@
   .dark-current .progress-bar { background: var(--blue); }
   .counter { font-size: var(--fs-caption); color: var(--n-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .counter b { color: var(--navy); }
+  /* Edit mode */
+  .edit-tools { display: flex; gap: var(--s-1); }
+  .btn-quiet[aria-pressed="true"] { background: var(--blue-light); border-color: var(--blue-dark); }
+  .editing [data-edit-host][contenteditable] { outline: 1px dashed var(--seq-3); outline-offset: 2px; cursor: text; }
+  .editing [data-edit-host][contenteditable]:hover { outline-color: var(--blue-dark); }
+  .editing #slides :is(button, label) { outline: 1px dashed var(--seq-3); outline-offset: 2px; }
+  .editing [data-edit-host][contenteditable]:focus { outline: 2px solid var(--blue-dark); }
+  .editing .dark [data-edit-host][contenteditable]:hover, .editing .dark [data-edit-host][contenteditable]:focus { outline-color: var(--seq-2); }
 
   dialog.overview {
     border: 0; padding: 0; border-radius: var(--radius);
@@ -577,6 +585,8 @@
 <!-- Icons: Lucide (ISC licence), 24px grid, 2px stroke -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
     <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
@@ -610,7 +620,7 @@
 <a class="skip-link" href="#controls">Skip to slide controls</a>
 <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
 
-<main id="slides" aria-label="Prototype proposal slides">
+<main id="slides" aria-label="K Ready proposal slides">
 
   <!-- 1 Cover -->
   <section class="slide cover dark" id="slide-1" aria-labelledby="t1" data-enter="cover">
@@ -618,9 +628,9 @@
     <div class="slide-inner">
       <div class="cover-text">
         <span class="slide-num">1 of 11</span>
-        <h1 id="t1" class="display" tabindex="-1">Prototype</h1>
+        <h1 id="t1" class="display" tabindex="-1">K Ready</h1>
         <h2>A unified, trusted country knowledge framework for faster development decisions</h2>
-        <p class="caption">Prototype proposal · Product Developer Group (PDG)</p>
+        <p class="caption">K Ready proposal · World Bank Group (WBG)</p>
         <ul class="cover-legend" aria-hidden="true">
           <li><span class="dot"><svg class="icon"><use href="#i-file"/></svg></span>Documents</li>
           <li><span class="dot"><svg class="icon"><use href="#i-database"/></svg></span>Data</li>
@@ -656,7 +666,7 @@
             </li>
             <li class="stack-sm">
               <h3>Fragmentation</h3>
-              <p class="muted">PDG holds decades of development data, research and project experience. Countries hold national statistics, policy frameworks, workforce skills and local context. Both sit in documents, data and people.</p>
+              <p class="muted">WBG holds decades of development data, research and project experience. Countries hold national statistics, policy frameworks, workforce skills and local context. Both sit in documents, data and people.</p>
             </li>
           </ol>
         </div>
@@ -664,13 +674,13 @@
           <fieldset class="seg" aria-describedby="field-caption">
             <legend class="sr-only">Show knowledge</legend>
             <label><input type="radio" name="field" value="today" checked><span>Today</span></label>
-            <label><input type="radio" name="field" value="unified"><span>With Prototype</span></label>
+            <label><input type="radio" name="field" value="unified"><span>With K Ready</span></label>
           </fieldset>
           <div class="field" id="field" data-state="today" aria-hidden="true">
             <div class="frame"></div>
           </div>
           <ul class="legend" aria-hidden="true">
-            <li><span class="swatch pdg"></span>PDG knowledge</li>
+            <li><span class="swatch pdg"></span>WBG knowledge</li>
             <li><span class="swatch country"></span>Country knowledge</li>
             <li><svg class="icon icon-sm"><use href="#i-file"/></svg>Documents</li>
             <li><svg class="icon icon-sm"><use href="#i-database"/></svg>Data</li>
@@ -693,7 +703,7 @@
           <p>Countries' development is delayed. Decisions wait on evidence that is slow, costly and hard to find.</p>
         </div>
         <div class="fan-wrap stack-sm">
-          <h2>PDG priorities that depend on countries adapting faster</h2>
+          <h2>WBG priorities that depend on countries adapting faster</h2>
           <div class="fan" id="fan">
             <svg viewBox="0 0 640 360" aria-hidden="true"><g id="fan-wedges"></g></svg>
             <div class="fan-hub reveal" aria-hidden="true">Countries adapting faster</div>
@@ -708,16 +718,16 @@
   <section class="slide" id="slide-4" aria-labelledby="t4" data-enter="branch">
     <div class="slide-inner">
       <span class="slide-num">4 of 11</span>
-      <h1 id="t4" tabindex="-1">One framework for PDG and country knowledge</h1>
+      <h1 id="t4" tabindex="-1">One framework for WBG and country knowledge</h1>
       <div class="hubmap" id="hubmap">
         <svg class="branches" id="branches" aria-hidden="true"></svg>
         <ul class="hm-inputs" aria-label="Brings together">
-          <li class="hm-in reveal" data-branch="in"><span class="badge"><svg class="icon"><use href="#i-database"/></svg></span>PDG knowledge program</li>
+          <li class="hm-in reveal" data-branch="in"><span class="badge"><svg class="icon"><use href="#i-database"/></svg></span>WBG knowledge program</li>
           <li class="hm-in reveal" data-branch="in" style="--d: 80ms"><span class="badge"><svg class="icon"><use href="#i-flag"/></svg></span>Each economy's own knowledge</li>
         </ul>
         <div class="hm-hub reveal" id="hm-hub" style="--d: 200ms">
           <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
-          <strong>Prototype</strong>
+          <strong>K Ready</strong>
           <span>Standardized · Unified · Trusted</span>
         </div>
         <ul class="hm-outs" aria-label="Results">
@@ -753,7 +763,7 @@
               <label><input type="radio" name="goal" value="food"><span>Strengthen food security</span></label>
             </div>
           </fieldset>
-          <p class="note"><svg class="icon icon-sm"><use href="#i-info"/></svg><span><b>Illustrative mock-up.</b> The economies and findings shown are invented examples to show the format of an answer. They are not PDG data.</span></p>
+          <p class="note"><svg class="icon icon-sm"><use href="#i-info"/></svg><span><b>Illustrative mock-up.</b> The economies and findings shown are invented examples to show the format of an answer. They are not WBG data.</span></p>
         </div>
         <div class="answer" id="answer" aria-live="polite" aria-busy="false">
           <div class="answer-head">
@@ -786,7 +796,7 @@
               </div>
             </li>
           </ul>
-          <p class="sources caption">Would draw on: PDG project records, research and evaluations, and the economies' own statistics and policy documents.</p>
+          <p class="sources caption">Would draw on: WBG project records, research and evaluations, and the economies' own statistics and policy documents.</p>
         </div>
       </div>
     </div>
@@ -796,19 +806,19 @@
   <section class="slide" id="slide-6" aria-labelledby="t6" data-enter="radial">
     <div class="slide-inner">
       <span class="slide-num">6 of 11</span>
-      <h1 id="t6" tabindex="-1">Amplifies what PDG already has</h1>
+      <h1 id="t6" tabindex="-1">Amplifies what WBG already has</h1>
       <div class="radial-layout">
         <div class="radial-wrap">
-          <div class="radial" id="radial" role="group" aria-label="What Prototype brings together">
+          <div class="radial" id="radial" role="group" aria-label="What K Ready brings together">
             <svg id="radial-svg" viewBox="0 0 600 600" aria-hidden="true"><g id="radial-segs"></g><g id="radial-fx"></g></svg>
-            <div class="radial-center reveal" aria-hidden="true"><strong>Prototype</strong><span>one unified system</span></div>
+            <div class="radial-center reveal" aria-hidden="true"><strong>K Ready</strong><span>one unified system</span></div>
           </div>
         </div>
         <div class="stack">
-          <p>Prototype brings existing PDG knowledge and current initiatives into one unified system, instead of building something new beside them.</p>
+          <p>K Ready brings existing WBG knowledge and current initiatives into one unified system, instead of building something new beside them.</p>
           <div class="radial-detail stack-sm" aria-live="polite">
             <h2 id="radial-title">Select a part of the ring</h2>
-            <p id="radial-text" class="muted">Each part shows what it adds to Prototype.</p>
+            <p id="radial-text" class="muted">Each part shows what it adds to K Ready.</p>
           </div>
         </div>
       </div>
@@ -823,15 +833,15 @@
       <div class="feas">
         <figure class="globe-wrap">
           <svg id="globe" viewBox="0 0 440 400" aria-hidden="true"></svg>
-          <figcaption class="caption">PDG's knowledge is already in place. The missing piece is each economy's own knowledge, which Prototype adds.</figcaption>
+          <figcaption class="caption">WBG's knowledge is already in place. The missing piece is each economy's own knowledge, which K Ready adds.</figcaption>
         </figure>
         <ol class="feas-list">
           <li class="reveal" style="--d: 450ms"><span class="feas-n" style="--fill: var(--navy); --ink: var(--white)" aria-hidden="true">01</span>
-            <div><h2>Builds on existing investments</h2><p class="muted">Reuses PDG Internal Products, so it scales quickly at low cost and puts institutional assets to work for client economies.</p></div></li>
+            <div><h2>Builds on existing investments</h2><p class="muted">Reuses existing WBG investments (Data360, Knowledge 360, Unified Repository, Accelerated Data Consolidation, Modernized Data and AI platforms), so it scales quickly at low cost and puts institutional assets to work for client economies.</p></div></li>
           <li class="reveal" style="--d: 650ms"><span class="feas-n" style="--fill: var(--blue-dark); --ink: var(--white)" aria-hidden="true">02</span>
             <div><h2>Need is evidenced</h2><p class="muted">Ministries have limited time and expertise to locate relevant evidence, and project delivery is slow.</p></div></li>
           <li class="reveal" style="--d: 850ms"><span class="feas-n" style="--fill: var(--seq-3); --ink: var(--navy)" aria-hidden="true">03</span>
-            <div><h2>Key stakeholders</h2><p class="muted">Teams responsible for related initiatives such as Prototype 2 and Prototype 3, which Prototype complements.</p></div></li>
+            <div><h2>Key stakeholders</h2><p class="muted">Partner-economy ministries, as users and contributors of national knowledge, and WBG teams responsible for related initiatives such as K Ready 2 and K Ready 3, which K Ready complements.</p></div></li>
         </ol>
       </div>
     </div>
@@ -863,7 +873,7 @@
               </ol>
             </div>
             <div class="lane fast" id="lane-fast">
-              <div class="lane-head"><h3>With Prototype</h3><span class="lane-status" data-status>Not started</span></div>
+              <div class="lane-head"><h3>With K Ready</h3><span class="lane-status" data-status>Not started</span></div>
               <div class="track"><div class="fill"></div></div>
               <ol class="steps">
                 <li><svg class="icon icon-sm"><use href="#i-check"/></svg>Ask</li>
@@ -935,8 +945,8 @@
         <span class="slide-num">11 of 11</span>
         <h1 id="t11" tabindex="-1">From fragmented knowledge to timely decisions</h1>
         <ul class="close-points">
-          <li class="stack-sm reveal" style="--d: 300ms"><h2>Unifies</h2><p class="muted">PDG and country knowledge in one trusted framework</p></li>
-          <li class="stack-sm reveal" style="--d: 400ms"><h2>Builds on</h2><p class="muted">Existing PDG assets, at low cost</p></li>
+          <li class="stack-sm reveal" style="--d: 300ms"><h2>Unifies</h2><p class="muted">WBG and country knowledge in one trusted framework</p></li>
+          <li class="stack-sm reveal" style="--d: 400ms"><h2>Builds on</h2><p class="muted">Existing WBG assets, at low cost</p></li>
           <li class="stack-sm reveal" style="--d: 500ms"><h2>Delivers</h2><p class="muted">Answers in minutes, so development reaches people sooner</p></li>
         </ul>
       </div>
@@ -948,7 +958,7 @@
               <path class="wave front" d="M0 14Q25 4 50 14T100 14T150 14T200 14T250 14T300 14V240H0Z"/>
             </g>
           </svg>
-          <div class="hold-cap">Prototype</div>
+          <div class="hold-cap">K Ready</div>
           <p>One trusted framework. Every economy keeps its own approach.</p>
         </div>
         <svg viewBox="0 0 320 340" aria-hidden="true">
@@ -963,6 +973,11 @@
 <nav class="controls" id="controls" aria-label="Slide controls" tabindex="-1">
   <div class="controls-left">
     <button type="button" class="btn btn-quiet" id="ov-open" aria-haspopup="dialog"><svg class="icon"><use href="#i-grid"/></svg>All slides</button>
+    <button type="button" class="btn btn-quiet" id="edit-toggle" aria-pressed="false"><svg class="icon"><use href="#i-pencil"/></svg>Edit text</button>
+    <span class="edit-tools" id="edit-tools" hidden>
+      <button type="button" class="btn btn-quiet" id="edit-download"><svg class="icon"><use href="#i-download"/></svg>Download copy</button>
+      <button type="button" class="btn btn-quiet" id="edit-reset"><svg class="icon"><use href="#i-reset"/></svg>Discard changes</button>
+    </span>
     <span class="counter" id="counter"></span>
   </div>
   <div class="nav">
@@ -981,9 +996,12 @@
 
 <p class="sr-only" aria-live="polite" id="status"></p>
 
+<script type="application/json" id="deck-edits">{}</script>
 <script>
 (function () {
   "use strict";
+  // Snapshot of the file as written, before scripts change the page; used by "Download copy"
+  var SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var wide = window.matchMedia("(min-width: 768px)");
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1041,7 +1059,7 @@
     if (!wide.matches || e.altKey || e.ctrlKey || e.metaKey) return;
     if ($("#overview").open) return;
     var t = e.target;
-    if (t.closest && (t.closest("input, select, textarea, [role=tablist]"))) return;
+    if (t.closest && (t.closest("input, select, textarea, [role=tablist], [contenteditable]"))) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); }
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
     else if (e.key === "Home") { e.preventDefault(); show(0); }
@@ -1457,7 +1475,7 @@
   var field = $("#field");
   var icons = { doc: "i-file", data: "i-database", ppl: "i-user" };
   var groups = [
-    { label: "PDG", pdg: true, lab: [20, 47], uLab: [15, 30], nodes: [[12, 18], [28, 13], [22, 33]] },
+    { label: "WBG", pdg: true, lab: [20, 47], uLab: [15, 30], nodes: [[12, 18], [28, 13], [22, 33]] },
     { label: "Country A", lab: [74, 47], uLab: [15, 48], nodes: [[64, 15], [82, 22], [71, 33]] },
     { label: "Country B", lab: [22, 93], uLab: [15, 66], nodes: [[15, 62], [31, 71], [12, 80]] },
     { label: "Country C", lab: [77, 93], uLab: [15, 84], nodes: [[69, 64], [87, 59], [80, 78]] }
@@ -1525,11 +1543,11 @@
       gearhead.dataset.state = st;
       ghCap.textContent = st === "today"
         ? "Today: the expertise exists, but the parts do not work together."
-        : "With Prototype: the same parts mesh, so knowledge turns into decisions.";
+        : "With K Ready: the same parts mesh, so knowledge turns into decisions.";
       $$(".k[data-today]", field).forEach(function (el) { place(el, el.dataset[st].split(",")); });
       fieldCaption.textContent = st === "today"
         ? "Today: knowledge sits in separate places, formats and people, and each request starts from scratch."
-        : "With Prototype: every economy's documents, data and expertise follow the same structure, so they can be compared and reused.";
+        : "With K Ready: every economy's documents, data and expertise follow the same structure, so they can be compared and reused.";
     });
   });
 
@@ -1550,7 +1568,7 @@
 
   /* ================= Slide 3: fan ================= */
   (function () {
-    var items = ["Jobs", "Prototype 2", "Prototype 3", "Sustainable development", "Food security and agriculture"];
+    var items = ["Jobs", "K Ready 2", "K Ready 3", "Sustainable development", "Food security and agriculture"];
     var fill = ["var(--seq-2)", "var(--seq-3)", "var(--blue-dark)", "var(--seq-3)", "var(--seq-2)"];
     var ink = ["var(--navy)", "var(--navy)", "var(--white)", "var(--navy)", "var(--navy)"];
     var cx = 320, cy = 330, W = 640, H = 360, step = 180 / items.length;
@@ -1699,11 +1717,11 @@
   /* ================= Slide 6: radial ring ================= */
   (function () {
     var parts = [
-      ["i-database", "PDG data and research", "Decades of development data, information, knowledge and research."],
-      ["i-briefcase", "Project experience", "Decades of PDG project experience: what worked, what it took and what risks came up."],
-      ["i-boxes", "Prototype 2", "A current PDG initiative. Prototype complements it instead of duplicating it."],
-      ["i-boxes", "Prototype 3", "A current PDG initiative. Prototype complements it instead of duplicating it."],
-      ["i-cog", "Internal Products", "Existing PDG platforms and technology, so Prototype can scale quickly at low cost."],
+      ["i-database", "WBG data and research", "Decades of development data, information, knowledge and research."],
+      ["i-briefcase", "Project experience", "Decades of WBG project experience: what worked, what it took and what risks came up."],
+      ["i-boxes", "K Ready 2", "A current WBG initiative. K Ready complements it instead of duplicating it."],
+      ["i-boxes", "K Ready 3", "A current WBG initiative. K Ready complements it instead of duplicating it."],
+      ["i-cog", "Internal Products", "Existing WBG platforms such as Data360, Knowledge 360 and the Unified Repository, so K Ready can scale quickly at low cost."],
       ["i-users", "Developing economies", "Continuously contribute their own knowledge, enrich the framework and learn from it."]
     ];
     var tints = ["var(--tint-1)", "var(--tint-2)", "var(--tint-3)", "var(--seq-2)", "var(--tint-3)", "var(--tint-2)"];
@@ -1825,9 +1843,9 @@
   (function () {
     var svg = $("#stairs-svg"), list = $("#stair-labels"), W = 900, H = 560, ground = 540, dx = 44, dy = 34, bw = 232;
     var data = [
-      ["Year 1", "Pilot", "A pilot framework on existing PDG assets, for a few countries and jobs, agriculture and food security", 120],
+      ["Year 1", "Pilot", "A pilot framework on existing WBG assets, for a few FCV countries and jobs, agriculture and food security", 120],
       ["Year 3", "Extend", "More economies and sectors, with lessons reused across countries", 210],
-      ["Year 5", "Standard", "A standard source for country decisions across PDG priority sectors", 300]
+      ["Year 5", "Standard", "A standard source for country decisions across WBG priority sectors", 300]
     ];
     var faces = [["#B3DEF2", "#66BFE6", "#4AA8D6"], ["#66BFE6", "#0099D6", "#0082BF"], ["#0099D6", "#0071BC", "#005A96"]];
     var defs = svgEl("defs", {});
@@ -1892,7 +1910,7 @@
     runLane(fast, 600, "Done in minutes");
     runLane(slow, 4200, "Done in weeks");
     raceStatus.textContent = "Comparison playing.";
-    raceTimers.push(setTimeout(function () { raceStatus.textContent = "With Prototype, done in minutes. Today, the same steps take weeks."; }, reduce.matches ? 0 : 4200));
+    raceTimers.push(setTimeout(function () { raceStatus.textContent = "With K Ready, done in minutes. Today, the same steps take weeks."; }, reduce.matches ? 0 : 4200));
     $("span", playBtn).textContent = "Replay";
   });
 
@@ -1990,6 +2008,172 @@
   else if (current > 0) slides[current].scrollIntoView();
   renderNet(false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawBranches(false); });
+
+  /* ================= Edit text on screen =================
+     Edits are stored as { original text: new text }. They are applied to every matching
+     text node, including text the page builds or rewrites later, so they survive interaction.
+     They save in this browser, and "Download copy" writes them into a new copy of this file. */
+  (function () {
+    var KEY = "deck-edits:" + location.pathname;
+    var SKIP = "script, style, svg, canvas, button, label, select, option, textarea, a, .sr-only, k-edit-skip";
+    var embedded = {}, local = {}, edits = {};
+    try { embedded = JSON.parse($("#deck-edits").textContent || "{}"); } catch (e) { embedded = {}; }
+    try { local = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { local = {}; }
+    function merge() { edits = {}; Object.keys(embedded).forEach(function (k) { edits[k] = embedded[k]; }); Object.keys(local).forEach(function (k) { edits[k] = local[k]; }); }
+    merge();
+    var origOf = new WeakMap();
+    var root = $("#slides");
+    var toggle = $("#edit-toggle"), tools = $("#edit-tools"), counterEl = $("#counter");
+    var editing = false;
+
+    function textNodes(scope) {
+      var out = [], w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      for (var n = w.nextNode(); n; n = w.nextNode()) if (n.data.trim()) out.push(n);
+      return out;
+    }
+    // Put one text node in line with the saved edits (or back to its original)
+    function applyNode(n) {
+      var active = document.activeElement;
+      if (active && active.isContentEditable && active.contains(n)) return;
+      var orig = origOf.get(n), cur = n.data.trim();
+      // The page rewrote this node with different text: treat that text as the new original
+      if (orig !== undefined && cur !== orig && cur !== edits[orig]) { origOf.delete(n); orig = undefined; }
+      if (orig === undefined) orig = cur;
+      var want = Object.prototype.hasOwnProperty.call(edits, orig) ? edits[orig] : orig;
+      if (cur !== want) n.data = n.data.replace(cur, want) || want;
+      if (orig !== cur || want !== orig) origOf.set(n, orig);
+    }
+    function applyAll(scope) { textNodes(scope || document.body).forEach(applyNode); }
+
+    var observer = new MutationObserver(function (list) {
+      observer.disconnect();
+      list.forEach(function (m) {
+        if (m.type === "characterData") { if (m.target.data.trim()) applyNode(m.target); }
+        else m.addedNodes.forEach(function (n) { if (n.nodeType === 3) { if (n.data.trim()) applyNode(n); } else if (n.nodeType === 1) applyAll(n); });
+      });
+      watch();
+    });
+    function watch() { observer.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+
+    // Each editable piece of text gets its own host element
+    function hosts() {
+      textNodes(root).forEach(function (n) {
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return;
+        var host = p;
+        if (p.childNodes.length > 1) {
+          host = document.createElement("k-edit");
+          p.insertBefore(host, n); host.appendChild(n);
+        }
+        if (!host.hasAttribute("data-edit-host")) {
+          host.setAttribute("data-edit-host", "");
+          host.dataset.orig = origOf.get(n) !== undefined ? origOf.get(n) : n.data.trim();
+        }
+      });
+      return $$("[data-edit-host]", root);
+    }
+
+    function save() {
+      local = {};
+      Object.keys(edits).forEach(function (k) { if (embedded[k] !== edits[k]) local[k] = edits[k]; });
+      Object.keys(embedded).forEach(function (k) { if (!(k in edits)) local[k] = k; });
+      try { localStorage.setItem(KEY, JSON.stringify(local)); } catch (e) { /* storage unavailable: edits last until reload */ }
+    }
+    // Change one edit and update every place that shows it
+    function setEdit(orig, val) {
+      var prev = Object.prototype.hasOwnProperty.call(edits, orig) ? edits[orig] : orig;
+      if (val === orig) delete edits[orig]; else edits[orig] = val;
+      save();
+      observer.disconnect();
+      textNodes(document.body).forEach(function (n) {
+        var cur = n.data.trim();
+        if (cur && (origOf.get(n) === orig || cur === orig) && (cur === prev || cur === orig)) {
+          n.data = n.data.replace(cur, val) || val; origOf.set(n, orig);
+        }
+      });
+      watch();
+      render(current);
+    }
+    function commit(host) {
+      var orig = host.dataset.orig;
+      textNodes(host).forEach(function (n) { origOf.set(n, orig); });
+      setEdit(orig, host.textContent.trim());
+    }
+
+    function setEditing(on) {
+      editing = on;
+      document.body.classList.toggle("editing", on);
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      tools.hidden = !on; counterEl.hidden = on;
+      observer.disconnect();
+      hosts().forEach(function (h) {
+        if (on) { h.setAttribute("contenteditable", "plaintext-only"); if (h.contentEditable !== "plaintext-only") h.setAttribute("contenteditable", "true"); h.spellcheck = true; }
+        else h.removeAttribute("contenteditable");
+      });
+      watch();
+      status.textContent = on ? "Editing on. Select any text on the slide to change it. Changes save in this browser." : "Editing off.";
+    }
+
+    var before = "";
+    root.addEventListener("focusin", function (e) { var h = e.target.closest && e.target.closest("[data-edit-host][contenteditable]"); if (h) before = h.textContent; });
+    root.addEventListener("focusout", function (e) { var h = e.target.closest && e.target.closest("[data-edit-host][contenteditable]"); if (h) commit(h); });
+    root.addEventListener("keydown", function (e) {
+      var h = e.target.closest && e.target.closest("[data-edit-host][contenteditable]");
+      if (!h) return;
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); h.blur(); }
+      else if (e.key === "Escape") { e.preventDefault(); h.textContent = before; h.blur(); }
+      e.stopPropagation();
+    });
+    // While editing, clicks on text place the caret instead of triggering slide interactions.
+    // Text that cannot hold a caret (buttons, labels, links, SVG text) opens a small edit box instead.
+    function textAt(x, y) {
+      var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y)
+        : (document.caretPositionFromPoint && (function (c) { return c && { startContainer: c.offsetNode }; })(document.caretPositionFromPoint(x, y)));
+      var n = r && r.startContainer;
+      return n && n.nodeType === 3 && n.data.trim() ? n : null;
+    }
+    root.addEventListener("click", function (e) {
+      if (!editing || !e.target.closest) return;
+      if (e.target.closest("[data-edit-host]")) { e.stopPropagation(); return; }
+      var ctl = e.target.closest("button, label, a, svg");
+      if (!ctl) return;
+      var n = textAt(e.clientX, e.clientY);
+      if (!n || !ctl.contains(n)) {
+        var all = textNodes(ctl);
+        n = all.length ? all.reduce(function (a, b) { return b.data.trim().length > a.data.trim().length ? b : a; }) : null;
+      }
+      if (!n) return;
+      e.preventDefault(); e.stopPropagation();
+      var orig = origOf.get(n) !== undefined ? origOf.get(n) : n.data.trim();
+      var val = window.prompt("Edit text", n.data.trim());
+      if (val === null) return;
+      origOf.set(n, orig);
+      setEdit(orig, val.trim());
+    }, true);
+
+    toggle.addEventListener("click", function () { setEditing(!editing); });
+    $("#edit-download").addEventListener("click", function () {
+      var json = JSON.stringify(edits).replace(/</g, "\\u003c");
+      var open = '<script type="application/json" id="deck-edits">', close = "</" + "script>";
+      var a = SOURCE.indexOf(open), b = SOURCE.indexOf(close, a);
+      var html = a < 0 ? SOURCE : SOURCE.slice(0, a + open.length) + json + SOURCE.slice(b);
+      var name = (decodeURIComponent(location.pathname.split("/").pop() || "deck.html").replace(/(-edited)?\.html?$/i, "")) + "-edited.html";
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      link.download = name; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+      status.textContent = "Downloaded " + name + " with your changes.";
+    });
+    $("#edit-reset").addEventListener("click", function () {
+      if (!window.confirm("Discard the text changes made in this browser? Changes already saved in a downloaded copy are not affected.")) return;
+      local = {}; try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+
+    applyAll();
+    render(current);
+    watch();
+  })();
 })();
 </script>
 </body>
